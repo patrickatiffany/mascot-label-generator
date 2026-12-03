@@ -1286,9 +1286,9 @@ global.createQRMatrix = function(text, eccStr) {
       <div>
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-teal-400 font-bold text-sm">ML</span>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Online Mascot Label Generator <span class="text-xs font-semibold align-middle ml-1 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">v16</span></h1>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Online Mascot Label Generator <span class="text-xs font-semibold align-middle ml-1 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">v17</span></h1>
         </div>
-        <p class="text-sm text-slate-600 mt-1">Built for NIIMBOT M2 (R2 2mm corners) — 30 templates (28 B&amp;W Mascot Labels + 2 BAC Water templates), 155+ catalog, mg/IU + Route recon math, 1-bit crisp M2 PNG, and direct Web Bluetooth M2-H print.</p>
+        <p class="text-sm text-slate-600 mt-1">Built for NIIMBOT M2 (R2 2mm corners) — 30 templates (28 B&amp;W Mascot Labels + 2 BAC Water templates), borderless toggle + X/Y print shift calibration, 1-bit crisp M2 PNG, and direct Web Bluetooth M2-H print.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="statusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200">40 × 20 mm • SS-31 Mascot Art</span>
@@ -1458,6 +1458,52 @@ global.createQRMatrix = function(text, eccStr) {
               <div>
                 <label for="ss31MlInput" class="block text-[11px] font-medium text-slate-600 mb-0.5">Volume (mL)</label>
                 <input id="ss31MlInput" type="text" value="3" placeholder="3" class="w-full px-2.5 py-1.5 text-xs font-mono font-bold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+              </div>
+            </div>
+          </div>
+          <!-- Print Alignment & Outer Border Controls (NIIMBOT M2 Calibration) -->
+          <div id="mascotAlignRow" class="mt-3 pt-3 border-t border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-slate-700">Print Position &amp; Outer Borders</span>
+                <span class="block text-[10px] text-slate-500">Applies to Live Preview, PNG downloads &amp; M2 Bluetooth</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-md border border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 transition">
+                <input id="removeBorderToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
+                <span class="text-[11px] font-semibold text-teal-900">Remove Outer Borders</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="alignPresetBtns">
+              <button type="button" data-alignpreset="borderless_up" class="align-preset-btn px-2 py-1.5 rounded-md border text-[11px] font-semibold transition">No Border + Up 0.5mm</button>
+              <button type="button" data-alignpreset="borderless_zero" class="align-preset-btn px-2 py-1.5 rounded-md border text-[11px] font-medium transition">No Border (0mm)</button>
+              <button type="button" data-alignpreset="bordered_up" class="align-preset-btn px-2 py-1.5 rounded-md border text-[11px] font-medium transition">Keep Border + Shift Up</button>
+              <button type="button" data-alignpreset="original" class="align-preset-btn px-2 py-1.5 rounded-md border text-[11px] font-medium transition">Original Art</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label for="shiftYInput" class="text-[11px] font-medium text-slate-600">Shift Y (mm)</label>
+                  <span class="text-[10px] text-slate-400">− = Up</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="nudgeUpBtn" title="Shift Up 0.2 mm" class="px-1.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700">▲</button>
+                  <input id="shiftYInput" type="number" step="0.1" min="-6" max="6" value="-0.5" class="w-full px-1 py-1 text-xs font-mono font-semibold text-center rounded border border-slate-300 bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                  <button type="button" id="nudgeDownBtn" title="Shift Down 0.2 mm" class="px-1.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700">▼</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label for="shiftXInput" class="text-[11px] font-medium text-slate-600">Shift X (mm)</label>
+                  <span class="text-[10px] text-slate-400">− = Left</span>
+                </div>
+                <input id="shiftXInput" type="number" step="0.1" min="-6" max="6" value="0" class="w-full px-2 py-1 text-xs font-mono font-semibold text-center rounded border border-slate-300 bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <label for="labelScaleInput" class="text-[11px] font-medium text-slate-600">Scale (%)</label>
+                  <span class="text-[10px] text-slate-400">95% = Inset</span>
+                </div>
+                <input id="labelScaleInput" type="number" step="1" min="80" max="110" value="100" class="w-full px-2 py-1 text-xs font-mono font-semibold text-center rounded border border-slate-300 bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
               </div>
             </div>
           </div>
@@ -2192,6 +2238,10 @@ global.createQRMatrix = function(text, eccStr) {
         adminRoute: "",
         ss31Mg: "50",
         ss31Ml: "3",
+        removeOuterBorder: true,
+        shiftYMm: -0.5,
+        shiftXMm: 0,
+        labelScale: 100,
         footer: "FOR RESEARCH USE ONLY • NOT FOR HUMAN USE",
         blankCenter: false,
         roundedCorners: false,
@@ -2748,6 +2798,125 @@ global.createQRMatrix = function(text, eccStr) {
     }
 
     let _activeRibbonPass = "all";
+    const _borderlessArtCache = {};
+    function getBorderlessMascotArt(key, art, noOuterBorder) {
+      if (!art || noOuterBorder) return art;
+      if (_borderlessArtCache[key]) return _borderlessArtCache[key];
+      const w = art.naturalWidth || art.width;
+      const h = art.naturalHeight || art.height;
+      if (!w || !h) return art;
+      const oc = document.createElement("canvas");
+      oc.width = w;
+      oc.height = h;
+      const octx = oc.getContext("2d");
+      octx.drawImage(art, 0, 0, w, h);
+      const imgData = octx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      const n = w * h;
+
+      const padX = Math.round(w * 0.021);
+      const padY = Math.round(h * 0.036);
+      const cornerR = Math.round(Math.min(w, h) * 0.095);
+      const cornerR2 = cornerR * cornerR;
+      const ix1 = padX, ix2 = w - 1 - padX;
+      const iy1 = padY, iy2 = h - 1 - padY;
+      const cx1 = ix1 + cornerR, cx2 = ix2 - cornerR;
+      const cy1 = iy1 + cornerR, cy2 = iy2 - cornerR;
+
+      const inBand = new Uint8Array(n);
+      const isInk = new Uint8Array(n);
+      for (let y = 0; y < h; y++) {
+        const rowOff = y * w;
+        const dy = y < cy1 ? (cy1 - y) : (y > cy2 ? (y - cy2) : 0);
+        const dy2 = dy * dy;
+        const yInRect = (y >= iy1 && y <= iy2);
+        for (let x = 0; x < w; x++) {
+          const idx = rowOff + x;
+          let safe = false;
+          if (yInRect && x >= ix1 && x <= ix2) {
+            const dx = x < cx1 ? (cx1 - x) : (x > cx2 ? (x - cx2) : 0);
+            if (dx * dx + dy2 <= cornerR2) safe = true;
+          }
+          if (!safe) inBand[idx] = 1;
+          const p = idx * 4;
+          if (d[p + 3] >= 40) {
+            const lum = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
+            if (lum < 225) isInk[idx] = lum < 160 ? 2 : 1;
+          }
+        }
+      }
+
+      const vis = new Uint8Array(n);
+      const queue = new Int32Array(n);
+      let qHead = 0, qTail = 0;
+      const trySeed = (x, y) => {
+        if (x < 0 || x >= w || y < 0 || y >= h) return;
+        const idx = y * w + x;
+        if (!vis[idx] && inBand[idx] && isInk[idx] === 2) {
+          vis[idx] = 1;
+          queue[qTail++] = idx;
+        }
+      };
+
+      for (let sx = 0; sx < w; sx += 16) {
+        for (let sy = 0; sy <= padY + 2; sy++) trySeed(sx, sy);
+        for (let sy = h - padY - 2; sy < h; sy++) trySeed(sx, sy);
+      }
+      for (let sy = 0; sy < h; sy += 16) {
+        for (let sx = 0; sx <= padX + 2; sx++) trySeed(sx, sy);
+        for (let sx = w - padX - 2; sx < w; sx++) trySeed(sx, sy);
+      }
+
+      while (qHead < qTail) {
+        const cur = queue[qHead++];
+        const cy = (cur / w) | 0;
+        const cx = cur - cy * w;
+        for (let ny = cy - 1; ny <= cy + 1; ny++) {
+          if (ny < 0 || ny >= h) continue;
+          const rOff = ny * w;
+          for (let nx = cx - 1; nx <= cx + 1; nx++) {
+            if (nx < 0 || nx >= w) continue;
+            const nIdx = rOff + nx;
+            if (!vis[nIdx] && inBand[nIdx] && isInk[nIdx] > 0) {
+              vis[nIdx] = 1;
+              queue[qTail++] = nIdx;
+            }
+          }
+        }
+      }
+
+      let mask = vis;
+      for (let pass = 0; pass < 2; pass++) {
+        const next = new Uint8Array(mask);
+        for (let y = 0; y < h; y++) {
+          const rOff = y * w;
+          for (let x = 0; x < w; x++) {
+            if (!mask[rOff + x]) continue;
+            for (let ny = y - 1; ny <= y + 1; ny++) {
+              if (ny < 0 || ny >= h) continue;
+              const nr = ny * w;
+              for (let nx = x - 1; nx <= x + 1; nx++) {
+                if (nx < 0 || nx >= w) continue;
+                const ni = nr + nx;
+                if (inBand[ni]) next[ni] = 1;
+              }
+            }
+          }
+        }
+        mask = next;
+      }
+
+      for (let i = 0; i < n; i++) {
+        if (mask[i]) {
+          const p = i * 4;
+          d[p] = 255; d[p + 1] = 255; d[p + 2] = 255; d[p + 3] = 255;
+        }
+      }
+      octx.putImageData(imgData, 0, 0);
+      _borderlessArtCache[key] = oc;
+      return oc;
+    }
+
     function renderLabelToCanvas(canvas, cfg, targetDpi) {
       _activeRibbonPass = cfg.ribbonPass || "all";
       const sz = getSizeSpec(cfg);
@@ -3387,7 +3556,7 @@ global.createQRMatrix = function(text, eccStr) {
           dsip_mascot: { key: "dsip_art", x1: 0.044, x2: 0.3828, cy: 0.9186, fsRatio: 0.088 },
           glutathione_mascot: { key: "glutathione_art", x1: 0.058, x2: 0.378, cy: 0.915, fsRatio: 0.075 },
           nad_mascot: { key: "nad_art", x1: 0.045, x2: 0.384, cy: 0.9175, fsRatio: 0.082 },
-          cerebrolysin_mascot: { key: "cerebrolysin_art", staticArt: true },
+          cerebrolysin_mascot: { key: "cerebrolysin_art", staticArt: true, noOuterBorder: true },
           kpv_mascot: { key: "kpv_art", x1: 0.044, x2: 0.3828, cy: 0.9189, fsRatio: 0.088 },
           pt141_mascot: { key: "pt141_art", x1: 0.044, x2: 0.3828, cy: 0.9189, fsRatio: 0.088 },
           ahkcu_mascot: { key: "ahkcu_art", x1: 0.044, x2: 0.3828, cy: 0.9193, fsRatio: 0.088 },
@@ -3407,17 +3576,25 @@ global.createQRMatrix = function(text, eccStr) {
         };
         const spec = MASCOT_SPECS[layout] || MASCOT_SPECS.ss31_mascot;
         const art = loadedLogos[spec.key];
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, w, h);
+        if (!skipBg) {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, w, h);
+        }
         let offX = 0, offY = 0, drawW = w, drawH = h;
         if (art) {
-          const s = Math.min(w / art.width, h / art.height);
+          const rawScale = Number(cfg.labelScale);
+          const scaleFactor = Math.max(0.80, Math.min(1.10, (Number.isFinite(rawScale) && rawScale > 0 ? rawScale : 100) / 100));
+          const s = Math.min(w / art.width, h / art.height) * scaleFactor;
           drawW = Math.round(art.width * s);
           drawH = Math.round(art.height * s);
-          offX = Math.round((w - drawW) / 2);
-          offY = Math.round((h - drawH) / 2);
+          const shiftXPx = Math.round((Number(cfg.shiftXMm) || 0) * pxPerMm);
+          const shiftYPx = Math.round((Number(cfg.shiftYMm) || 0) * pxPerMm);
+          offX = Math.round((w - drawW) / 2) + shiftXPx;
+          offY = Math.round((h - drawH) / 2) + shiftYPx;
           if (_activeRibbonPass !== "text") {
-            ctx.drawImage(art, offX, offY, drawW, drawH);
+            const useBorderless = cfg.removeOuterBorder !== undefined ? Boolean(cfg.removeOuterBorder) : true;
+            const imgToDraw = useBorderless ? getBorderlessMascotArt(spec.key, art, Boolean(spec.noOuterBorder)) : art;
+            ctx.drawImage(imgToDraw, offX, offY, drawW, drawH);
           }
         }
         const mgVal = (cfg.ss31Mg !== undefined ? String(cfg.ss31Mg) : "10").trim();
@@ -3830,6 +4007,25 @@ global.createQRMatrix = function(text, eccStr) {
       if (isMascot) document.getElementById("mascotControlsTitle").textContent = MASCOT_TITLES[state.layout];
       document.getElementById("ss31MgInput").value = state.ss31Mg !== undefined ? state.ss31Mg : "50";
       document.getElementById("ss31MlInput").value = state.ss31Ml !== undefined ? state.ss31Ml : "3";
+      const remBorder = state.removeOuterBorder !== undefined ? Boolean(state.removeOuterBorder) : true;
+      const shY = Number.isFinite(Number(state.shiftYMm)) ? Number(state.shiftYMm) : -0.5;
+      const shX = Number.isFinite(Number(state.shiftXMm)) ? Number(state.shiftXMm) : 0;
+      const lScale = Number.isFinite(Number(state.labelScale)) && Number(state.labelScale) > 0 ? Number(state.labelScale) : 100;
+      document.getElementById("removeBorderToggle").checked = remBorder;
+      document.getElementById("shiftYInput").value = shY;
+      document.getElementById("shiftXInput").value = shX;
+      document.getElementById("labelScaleInput").value = lScale;
+      let activeAlignPreset = "";
+      if (remBorder && Math.abs(shY - (-0.5)) < 0.01 && Math.abs(shX) < 0.01 && lScale === 100) activeAlignPreset = "borderless_up";
+      else if (remBorder && Math.abs(shY) < 0.01 && Math.abs(shX) < 0.01 && lScale === 100) activeAlignPreset = "borderless_zero";
+      else if (!remBorder && Math.abs(shY - (-0.5)) < 0.01 && Math.abs(shX) < 0.01 && lScale === 95) activeAlignPreset = "bordered_up";
+      else if (!remBorder && Math.abs(shY) < 0.01 && Math.abs(shX) < 0.01 && lScale === 100) activeAlignPreset = "original";
+      document.querySelectorAll(".align-preset-btn").forEach((btn) => {
+        const isAct = btn.dataset.alignpreset === activeAlignPreset;
+        btn.className = isAct
+          ? "align-preset-btn px-2 py-1.5 rounded-md border-2 border-teal-600 bg-teal-50 text-teal-900 text-[11px] font-semibold transition"
+          : "align-preset-btn px-2 py-1.5 rounded-md border border-slate-200 hover:border-slate-300 bg-white text-slate-700 text-[11px] font-medium transition";
+      });
       document.querySelectorAll(".size-btn").forEach((btn) => {
         const active = btn.dataset.size === state.size;
         btn.className = active
@@ -4033,6 +4229,10 @@ global.createQRMatrix = function(text, eccStr) {
         layout: state.layout,
         ss31Mg: state.ss31Mg,
         ss31Ml: state.ss31Ml,
+        removeOuterBorder: state.removeOuterBorder !== undefined ? Boolean(state.removeOuterBorder) : true,
+        shiftYMm: Number(state.shiftYMm) || 0,
+        shiftXMm: Number(state.shiftXMm) || 0,
+        labelScale: Number(state.labelScale) || 100,
         theme: state.theme,
         luxuryVariant: state.luxuryVariant,
         bombVariant: state.bombVariant,
@@ -4257,6 +4457,64 @@ global.createQRMatrix = function(text, eccStr) {
       bindText("vendorInput", "vendor");
       bindText("ss31MgInput", "ss31Mg");
       bindText("ss31MlInput", "ss31Ml");
+
+      document.getElementById("removeBorderToggle").addEventListener("change", (e) => {
+        state.removeOuterBorder = e.target.checked;
+        syncAllControlsFromState();
+        renderPreview();
+      });
+      document.querySelectorAll(".align-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.alignpreset;
+          if (p === "borderless_up") {
+            state.removeOuterBorder = true; state.shiftYMm = -0.5; state.shiftXMm = 0; state.labelScale = 100;
+          } else if (p === "borderless_zero") {
+            state.removeOuterBorder = true; state.shiftYMm = 0; state.shiftXMm = 0; state.labelScale = 100;
+          } else if (p === "bordered_up") {
+            state.removeOuterBorder = false; state.shiftYMm = -0.5; state.shiftXMm = 0; state.labelScale = 95;
+          } else if (p === "original") {
+            state.removeOuterBorder = false; state.shiftYMm = 0; state.shiftXMm = 0; state.labelScale = 100;
+          }
+          syncAllControlsFromState();
+          renderPreview();
+        });
+      });
+      document.getElementById("nudgeUpBtn").addEventListener("click", () => {
+        const cur = Number.isFinite(Number(state.shiftYMm)) ? Number(state.shiftYMm) : 0;
+        state.shiftYMm = Math.max(-6, Math.round((cur - 0.2) * 10) / 10);
+        syncAllControlsFromState();
+        renderPreview();
+      });
+      document.getElementById("nudgeDownBtn").addEventListener("click", () => {
+        const cur = Number.isFinite(Number(state.shiftYMm)) ? Number(state.shiftYMm) : 0;
+        state.shiftYMm = Math.min(6, Math.round((cur + 0.2) * 10) / 10);
+        syncAllControlsFromState();
+        renderPreview();
+      });
+      document.getElementById("shiftYInput").addEventListener("input", (e) => {
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v)) {
+          state.shiftYMm = Math.max(-6, Math.min(6, v));
+          renderPreview();
+        }
+      });
+      document.getElementById("shiftYInput").addEventListener("change", () => syncAllControlsFromState());
+      document.getElementById("shiftXInput").addEventListener("input", (e) => {
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v)) {
+          state.shiftXMm = Math.max(-6, Math.min(6, v));
+          renderPreview();
+        }
+      });
+      document.getElementById("shiftXInput").addEventListener("change", () => syncAllControlsFromState());
+      document.getElementById("labelScaleInput").addEventListener("input", (e) => {
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v) && v >= 70 && v <= 120) {
+          state.labelScale = Math.round(v);
+          renderPreview();
+        }
+      });
+      document.getElementById("labelScaleInput").addEventListener("change", () => syncAllControlsFromState());
 
 
       document.getElementById("saveVendorBtn").addEventListener("click", () => {
@@ -4540,6 +4798,10 @@ global.createQRMatrix = function(text, eccStr) {
           layout: state.layout,
         ss31Mg: state.ss31Mg,
         ss31Ml: state.ss31Ml,
+        removeOuterBorder: state.removeOuterBorder !== undefined ? Boolean(state.removeOuterBorder) : true,
+        shiftYMm: Number(state.shiftYMm) || 0,
+        shiftXMm: Number(state.shiftXMm) || 0,
+        labelScale: Number(state.labelScale) || 100,
           theme: state.theme,
           luxuryVariant: state.luxuryVariant,
         bombVariant: state.bombVariant,
