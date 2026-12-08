@@ -50,9 +50,9 @@
       <div>
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-teal-400 font-bold text-sm">ML</span>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Online Mascot Label Generator <span class="text-xs font-semibold align-middle ml-1 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">v21</span></h1>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Online Mascot Label Generator <span class="text-xs font-semibold align-middle ml-1 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">v22</span></h1>
         </div>
-        <p class="text-sm text-slate-600 mt-1">Built for NIIMBOT M2-H (300 DPI) — 32 2-bit B&amp;W templates (28 Mascot + 2 BAC Water + 2 Vertical 50×30 Serum w/ Editable Notes), synced MG/ML recon helper, 1-bit crisp PNG, and Web Bluetooth print.</p>
+        <p class="text-sm text-slate-600 mt-1">Built for NIIMBOT M2-H &amp; M3 (300 DPI) — 32 2-bit B&amp;W templates, wider M3 roll presets (60×40 up to 75×50 &amp; 70×80 mm), synced MG/ML recon helper, 1-bit crisp PNG, and dual-model Web Bluetooth print.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="statusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200">40 × 20 mm • SS-31 Mascot • 50MG / 3ML</span>
@@ -91,7 +91,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
             <button id="download300Btn" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
               <span>Download 300 DPI PNG</span>
-              <span class="text-[11px] font-normal text-slate-300">(NIIMBOT M2)</span>
+              <span class="text-[11px] font-normal text-slate-300">(M2-H / M3)</span>
             </button>
             <button id="download600Btn" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
               <span>Download 600 DPI PNG</span>
@@ -103,10 +103,10 @@
           </button>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded-md border border-slate-200 bg-slate-50">
             <input id="crispThermalToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
-            <span class="text-[11px] font-medium text-slate-700">1-Bit Crisp Thermal (zero gray dithering on M2)</span>
+            <span class="text-[11px] font-medium text-slate-700">1-Bit Crisp Thermal (zero gray dithering on M2-H / M3)</span>
           </label>
           <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-md border border-slate-200 bg-slate-50">
-            <span class="text-[11px] font-medium text-slate-700">M2 Ribbon Pass</span>
+            <span class="text-[11px] font-medium text-slate-700">Ribbon Pass</span>
             <select id="ribbonPassSelect" class="px-1.5 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white text-slate-800">
               <option value="all">Full Label (1-Pass)</option>
               <option value="graphics">Pass 1: Mascot Art Only</option>
@@ -116,32 +116,54 @@
         </div>
       </div>
 
-      <!-- Direct NIIMBOT M2-H Web Bluetooth Bar -->
-      <div class="mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btConnectBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
-            <span>Connect M2 (Bluetooth)</span>
-          </button>
-          <button id="btPrintBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
-            <span>Print Direct to M2</span>
-          </button>
-          <span id="btStatusBadge" class="text-[11px] font-medium text-slate-500">Bluetooth requires HTTPS (e.g. GitHub Pages)</span>
+      <!-- Direct NIIMBOT M2-H & M3 Web Bluetooth Bar -->
+      <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200">
+              <span>Printer</span>
+              <select id="btPrinterSelect" class="px-1.5 py-0.5 text-xs font-semibold rounded border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <option value="auto">Auto (M2-H &amp; M3)</option>
+                <option value="m2h">NIIMBOT M2-H (≤50mm)</option>
+                <option value="m3">NIIMBOT M3 (≤78mm)</option>
+              </select>
+            </label>
+            <button id="btConnectBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+              <span id="btConnectBtnText">Connect M2-H / M3</span>
+            </button>
+            <button id="btPrintBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+              <span id="btPrintBtnText">Print Direct</span>
+            </button>
+            <span id="btStatusBadge" class="text-[11px] font-medium text-slate-500">M2-H (48mm head) &amp; M3 (72mm head) • HTTPS Web Bluetooth</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600" title="BLE print sequence: Auto uses detected printer protocol, with manual B1 / V4 override if needed">
+              Task
+              <select id="btTaskSelect" class="px-1.5 py-0.5 text-xs rounded border border-slate-300 bg-white">
+                <option value="auto" selected>Auto</option>
+                <option value="b1">B1 (M-Series)</option>
+                <option value="v4">V4 (300 DPI Pro)</option>
+              </select>
+            </label>
+            <label class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">
+              Copies
+              <input id="btCopiesInput" type="number" min="1" max="50" value="1" class="w-12 px-1.5 py-0.5 text-xs rounded border border-slate-300 bg-white text-center" />
+            </label>
+            <label class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">
+              Density
+              <select id="btDensitySelect" class="px-1.5 py-0.5 text-xs rounded border border-slate-300 bg-white">
+                <option value="1">1 (Light)</option>
+                <option value="2">2</option>
+                <option value="3" selected>3 (Std)</option>
+                <option value="4">4</option>
+                <option value="5">5 (Dark)</option>
+              </select>
+            </label>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <label class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">
-            Copies
-            <input id="btCopiesInput" type="number" min="1" max="50" value="1" class="w-12 px-1.5 py-0.5 text-xs rounded border border-slate-300 bg-white text-center" />
-          </label>
-          <label class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">
-            Density
-            <select id="btDensitySelect" class="px-1.5 py-0.5 text-xs rounded border border-slate-300 bg-white">
-              <option value="1">1 (Light)</option>
-              <option value="2">2</option>
-              <option value="3" selected>3 (Std)</option>
-              <option value="4">4</option>
-              <option value="5">5 (Dark)</option>
-            </select>
-          </label>
+        <div id="m2WidthWarnBar" class="hidden rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-950">
+          <span id="m2WidthWarnText">Selected roll exceeds NIIMBOT M2-H's 50 mm max roll width (48 mm printhead). Use NIIMBOT M3 for 51–78 mm rolls.</span>
+          <button id="switchToM3Btn" type="button" class="px-2 py-0.5 rounded bg-amber-900 hover:bg-amber-800 text-white text-[11px] font-semibold transition">Switch Printer to M3</button>
         </div>
       </div>
     </section>
@@ -211,12 +233,12 @@
 
           <!-- Vertical Orientation Info & PNG Export Rotation Toggle -->
           <div id="verticalPrintBar" class="hidden mt-3 rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-[11px] text-indigo-950">
-              <span class="font-bold">Vertical 30×50 mm Preview:</span> Previews upright for easy editing, and rotates 90° automatically to print normally on a 50×30 mm M2 roll.
+            <div id="verticalPrintInfoText" class="text-[11px] text-indigo-950">
+              <span class="font-bold">Vertical Label Preview:</span> Previews upright for easy editing, and auto-rotates 90° on landscape rolls (50×30, 75×50) or feeds upright on portrait rolls (50×70, 70×80).
             </div>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded border border-indigo-200 bg-white">
+            <label id="rotateVerticalToggleWrap" class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded border border-indigo-200 bg-white">
               <input id="rotateVerticalExportToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-              <span class="text-[11px] font-semibold text-slate-700">Rotate PNG for 50×30 Roll</span>
+              <span class="text-[11px] font-semibold text-slate-700">Rotate PNG for Landscape Roll</span>
             </label>
           </div>
 
@@ -333,7 +355,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-semibold text-slate-700">Print Position &amp; Outer Borders</span>
-                <span class="block text-[10px] text-slate-500">Applies to Live Preview, PNG downloads &amp; M2 Bluetooth</span>
+                <span class="block text-[10px] text-slate-500">Applies to Live Preview, PNG downloads &amp; M2-H / M3 Bluetooth</span>
               </div>
               <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-md border border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 transition">
                 <input id="removeBorderToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
@@ -379,34 +401,83 @@
         <!-- 2. Label Dimensions & Finish Options -->
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">2. Label Dimensions &amp; Vinyl Finish</h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">2. Roll Presets (M2-H &amp; M3) &amp; Vinyl Finish</h2>
             <button id="swapWhBtn" type="button" class="px-2 py-0.5 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition" title="Swap width and height for vertical labels">⇄ Swap W↔H</button>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="sizeButtons">
-            <button type="button" data-size="40x20" class="size-btn px-2 py-2 rounded-lg border-2 border-teal-600 bg-teal-50/40 text-center transition">
-              <div class="text-xs font-bold text-slate-900">40 × 20 mm</div>
-              <div class="text-[10px] text-slate-500">NIIMBOT M2 (3ML)</div>
-            </button>
-            <button type="button" data-size="50x30" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
-              <div class="text-xs font-bold text-slate-900">50 × 30 mm</div>
-              <div class="text-[10px] text-slate-500">NIIMBOT M2 (10ML)</div>
-            </button>
-            <button type="button" data-size="30x15" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
-              <div class="text-xs font-bold text-slate-900">30 × 15 mm</div>
-              <div class="text-[10px] text-slate-500">2ML Micro</div>
-            </button>
-            <button type="button" data-size="pen_cart" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
-              <div class="text-xs font-bold text-slate-900">1.4" × 0.55"</div>
-              <div class="text-[10px] text-slate-500">3ML Pen Cart</div>
-            </button>
-            <button type="button" data-size="bac_kit" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
-              <div class="text-xs font-bold text-slate-900">2.5" × 1.0"</div>
-              <div class="text-[10px] text-slate-500">BAC / Kit Box</div>
-            </button>
-            <button type="button" data-size="custom" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
-              <div class="text-xs font-bold text-slate-900">Custom</div>
-              <div class="text-[10px] text-slate-500">mm / in</div>
-            </button>
+          <div id="sizeButtons" class="space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-slate-600">M2-H &amp; M3 Shared Rolls (20–50 mm Width)</span>
+                <span class="text-[10px] font-medium text-slate-500">48mm M2-H / 72mm M3</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" data-size="40x20" class="size-btn px-2 py-2 rounded-lg border-2 border-teal-600 bg-teal-50/40 text-center transition">
+                  <div class="text-xs font-bold text-slate-900">40 × 20 mm</div>
+                  <div class="text-[10px] text-slate-500">M2-H &amp; M3 (3ML)</div>
+                </button>
+                <button type="button" data-size="50x30" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">50 × 30 mm</div>
+                  <div class="text-[10px] text-slate-500">M2-H &amp; M3 (10ML)</div>
+                </button>
+                <button type="button" data-size="30x15" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">30 × 15 mm</div>
+                  <div class="text-[10px] text-slate-500">2ML Micro</div>
+                </button>
+                <button type="button" data-size="50x50" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">50 × 50 mm</div>
+                  <div class="text-[10px] text-slate-500">M2-H &amp; M3 Square</div>
+                </button>
+                <button type="button" data-size="50x70" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">50 × 70 mm</div>
+                  <div class="text-[10px] text-slate-500">M2-H &amp; M3 Upright</div>
+                </button>
+                <button type="button" data-size="pen_cart" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">1.4" × 0.55"</div>
+                  <div class="text-[10px] text-slate-500">3ML Pen Cart</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-indigo-900">Wider NIIMBOT M3 Rolls (51–78 mm Stock)</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">M3 72mm / 851px Head</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-size="60x40" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">60 × 40 mm</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 Bottle / Kit</div>
+                </button>
+                <button type="button" data-size="70x40" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">70 × 40 mm</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 Wide Kit</div>
+                </button>
+                <button type="button" data-size="70x50" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">70 × 50 mm</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 Case / Bin</div>
+                </button>
+                <button type="button" data-size="75x40" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">75 × 40 mm</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 75mm Wide</div>
+                </button>
+                <button type="button" data-size="75x50" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">75 × 50 mm</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 75mm Box</div>
+                </button>
+                <button type="button" data-size="70x80" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">70 × 80 mm</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 XL Upright</div>
+                </button>
+                <button type="button" data-size="bac_kit" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">2.5" × 1.0"</div>
+                  <div class="text-[10px] text-indigo-700 font-medium">M3 / Kit Box</div>
+                </button>
+                <button type="button" data-size="custom" class="size-btn px-2 py-2 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-center transition">
+                  <div class="text-xs font-bold text-slate-900">Custom</div>
+                  <div class="text-[10px] text-slate-500">mm / in (≤78mm)</div>
+                </button>
+              </div>
+            </div>
           </div>
           <div id="customSizeRow" class="grid grid-cols-3 gap-2 pt-1 hidden">
             <div>
@@ -429,7 +500,7 @@
           <div class="pt-2.5 space-y-2 border-t border-slate-100">
             <label class="flex items-center gap-2 cursor-pointer select-none">
               <input id="m2RoundedToggle" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
-              <span class="text-xs font-medium text-slate-700">M2 R2 (2 mm) rounded corners (clips preview &amp; exported PNG to R2)</span>
+              <span class="text-xs font-medium text-slate-700">R2 (2 mm) rounded corners (clips preview &amp; exported PNG to M2-H / M3 die-cut)</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer select-none">
               <input id="holoPreviewToggle" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
@@ -452,7 +523,7 @@
               <p class="text-xs text-slate-500 mt-0.5">Auto-saved in your browser. Sync calibration across queued labels without overwriting peptides, or import a CSV.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btPrintBatchBtn" type="button" class="px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition disabled:opacity-40" disabled>Print Batch (M2)</button>
+              <button id="btPrintBatchBtn" type="button" class="px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition disabled:opacity-40" disabled>Print Batch (BT)</button>
               <button id="syncSetupBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40" title="Sync border, X/Y shift, scale, MG/ML font &amp; finish without changing each label's peptide or MG/ML" disabled>Sync Print Setup</button>
               <label for="csvImportInput" class="cursor-pointer px-2.5 py-1.5 rounded-md bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-800 hover:bg-teal-100 transition">Import CSV</label>
               <input id="csvImportInput" type="file" accept=".csv,text/csv" class="hidden" />
@@ -557,8 +628,16 @@
       "40x20":    { label: "40 × 20 mm",   wMm: 40,    hMm: 20 },
       "50x30":    { label: "50 × 30 mm",   wMm: 50,    hMm: 30 },
       "30x15":    { label: "30 × 15 mm",   wMm: 30,    hMm: 15 },
+      "50x50":    { label: "50 × 50 mm",   wMm: 50,    hMm: 50 },
+      "50x70":    { label: "50 × 70 mm",   wMm: 50,    hMm: 70 },
       "pen_cart": { label: '1.4" × 0.55"', wMm: 35.56, hMm: 13.97 },
-      "bac_kit":  { label: '2.5" × 1.0"',  wMm: 63.5,  hMm: 25.4 }
+      "60x40":    { label: "60 × 40 mm",   wMm: 60,    hMm: 40,   m3Only: true },
+      "70x40":    { label: "70 × 40 mm",   wMm: 70,    hMm: 40,   m3Only: true },
+      "70x50":    { label: "70 × 50 mm",   wMm: 70,    hMm: 50,   m3Only: true },
+      "75x40":    { label: "75 × 40 mm",   wMm: 75,    hMm: 40,   m3Only: true },
+      "75x50":    { label: "75 × 50 mm",   wMm: 75,    hMm: 50,   m3Only: true },
+      "70x80":    { label: "70 × 80 mm",   wMm: 70,    hMm: 80,   m3Only: true },
+      "bac_kit":  { label: '2.5" × 1.0"',  wMm: 63.5,  hMm: 25.4, m3Only: true }
     };
 
     function makeDefaultState() {
@@ -569,6 +648,8 @@
         mgMlFont: "inter",
         reconDose: 500,
         reconDoseUnit: "MCG",
+        btPrinterModel: "auto",
+        btTaskMode: "auto",
         removeOuterBorder: true,
         shiftYMm: -0.5,
         shiftXMm: 0,
@@ -654,8 +735,10 @@
           const clean = sanitizeConfig(parsed, def);
           const reconDose = Number(parsed.reconDose) > 0 ? Number(parsed.reconDose) : def.reconDose;
           const reconDoseUnit = parsed.reconDoseUnit === "MG" ? "MG" : "MCG";
+          const btPrinterModel = ["auto", "m2h", "m3"].includes(parsed.btPrinterModel) ? parsed.btPrinterModel : def.btPrinterModel;
+          const btTaskMode = ["auto", "b1", "v4"].includes(parsed.btTaskMode) ? parsed.btTaskMode : def.btTaskMode;
           const batch = Array.isArray(parsed.batch) ? parsed.batch.map((b) => sanitizeConfig(b, def)) : [];
-          state = { ...def, ...clean, reconDose, reconDoseUnit, batch };
+          state = { ...def, ...clean, reconDose, reconDoseUnit, btPrinterModel, btTaskMode, batch };
         }
       } catch (e) {}
     }
@@ -1042,16 +1125,22 @@
     function renderLabelToCanvas(canvas, cfg, targetDpi) {
       _activeRibbonPass = cfg.ribbonPass || "all";
       const sz = getSizeSpec(cfg);
-      const rawW = targetDpi === 300 ? sz.w300 : sz.w600;
-      const rawH = targetDpi === 300 ? sz.h300 : sz.h600;
       const tpl = MASCOT_TEMPLATES[cfg.layout] || MASCOT_TEMPLATES.ss31_mascot;
       const isVert = Boolean(tpl.isVertical);
+      const isLandscapeRoll = sz.wMm > sz.hMm;
 
-      const w = isVert ? Math.min(rawW, rawH) : rawW;
-      const h = isVert ? Math.max(rawW, rawH) : rawH;
-      const hMmUpright = isVert ? Math.max(sz.wMm || 50, sz.hMm || 30) : (sz.hMm || 20);
+      // When printing via Bluetooth, render directly into the active printhead pixel window (e.g. 567px M2-H or 851px M3)
+      // so niimbot.js performs zero horizontal stretching or resampling blur and 75mm labels keep 1:1 proportions.
+      const rawW = (cfg._btRollWidthPx && targetDpi === 300) ? cfg._btRollWidthPx : (targetDpi === 300 ? sz.w300 : sz.w600);
+      const rawH = (cfg._btRollHeightPx && targetDpi === 300) ? cfg._btRollHeightPx : (targetDpi === 300 ? sz.h300 : sz.h600);
 
-      const shouldRotateOutput = isVert && !cfg._isPreview && (Boolean(cfg._forM2Bluetooth) || cfg.rotateVerticalPrint !== false);
+      const w = isVert ? (isLandscapeRoll ? rawH : rawW) : rawW;
+      const h = isVert ? (isLandscapeRoll ? rawW : rawH) : rawH;
+      const hMmUpright = isVert ? (isLandscapeRoll ? (sz.wMm || 50) : (sz.hMm || 50)) : (sz.hMm || 20);
+
+      // Landscape rolls (50x30, 70x50, 75x50) rotate vertical templates -90° so the long edge lies across the printhead;
+      // portrait/square rolls (50x70, 70x80, 50x50) already feed upright along hMm without rotation.
+      const shouldRotateOutput = isVert && isLandscapeRoll && !cfg._isPreview && (Boolean(cfg._forBluetooth) || cfg.rotateVerticalPrint !== false);
       const workCanvas = shouldRotateOutput ? document.createElement("canvas") : canvas;
       workCanvas.width = w;
       workCanvas.height = h;
@@ -1261,34 +1350,156 @@
       ctx.putImageData(img, 0, 0);
     }
 
-    const NIIMBOT_M2_MODEL = {
-      id: 4608,
-      name: "NIIMBOT M2-H",
-      name_prefixes: ["M2", "M2_H", "M2-H"],
-      task: "b1",
-      dpi: 300,
-      density: 3,
-      label_type: 1,
-      speed: 1
+    const NIIMBOT_PRINTER_PROFILES = {
+      auto: {
+        key: "auto",
+        id: 0,
+        name: "NIIMBOT M2-H / M3",
+        shortName: "M2-H / M3",
+        name_prefixes: ["M2", "M2_H", "M2-H", "M3", "M3_H", "M3-H"],
+        defaultTask: "b1",
+        dpi: 300,
+        maxHeadMm: 72,
+        maxHeadPx: 851,
+        maxRollMm: 78,
+        density: 3,
+        label_type: 1,
+        speed: 1
+      },
+      m2h: {
+        key: "m2h",
+        id: 4608,
+        name: "NIIMBOT M2-H",
+        shortName: "M2-H",
+        name_prefixes: ["M2", "M2_H", "M2-H"],
+        defaultTask: "b1",
+        dpi: 300,
+        maxHeadMm: 48,
+        maxHeadPx: 567,
+        maxRollMm: 50,
+        density: 3,
+        label_type: 1,
+        speed: 1
+      },
+      m3: {
+        key: "m3",
+        id: 6400,
+        name: "NIIMBOT M3",
+        shortName: "M3",
+        name_prefixes: ["M3", "M3_H", "M3-H"],
+        defaultTask: "b1",
+        dpi: 300,
+        maxHeadMm: 72,
+        maxHeadPx: 851,
+        maxRollMm: 78,
+        density: 3,
+        label_type: 1,
+        speed: 1
+      }
     };
 
-    function getM2SizeGeometry(cfg) {
-      const sz = getSizeSpec(cfg);
-      const tpl = MASCOT_TEMPLATES[cfg.layout] || MASCOT_TEMPLATES.ss31_mascot;
-      const rollWMm = tpl.isVertical ? Math.max(sz.wMm, sz.hMm) : sz.wMm;
-      const rollHMm = tpl.isVertical ? Math.min(sz.wMm, sz.hMm) : sz.hMm;
-      const rawW = Math.round((rollWMm / 25.4) * 300);
-      const rawH = Math.round((rollHMm / 25.4) * 300);
-      const w_px = Math.min(567, Math.max(96, rawW));
-      const h_px = Math.max(96, rawH);
-      return { w_px, h_px, offset_y_px: 0 };
+    let _connectedPrinterKey = null; // "m2h" | "m3" | null
+    let _connectedPrinterInfo = null;
+
+    function detectProfileKeyFromInfo(info, fallbackChoice) {
+      if (info && typeof info === "object") {
+        const mid = Number(info.modelId || info.id || 0);
+        if (mid === 6400) return "m3";
+        if (mid === 4608) return "m2h";
+        const lbl = String(info.label || info.name || info.deviceName || "").toUpperCase();
+        if (/M3|^M3/.test(lbl)) return "m3";
+        if (/M2/.test(lbl)) return "m2h";
+      }
+      if (fallbackChoice === "m3") return "m3";
+      if (fallbackChoice === "m2h") return "m2h";
+      return null;
     }
 
-    function renderM2BluetoothDataUrl(cfg) {
+    function getRollWidthMm(cfg) {
+      const sz = getSizeSpec(cfg);
+      return sz.wMm;
+    }
+
+    function getEffectivePrinterProfile(cfg) {
+      const choice = state.btPrinterModel || "auto";
+      if (choice === "m2h") return NIIMBOT_PRINTER_PROFILES.m2h;
+      if (choice === "m3") return NIIMBOT_PRINTER_PROFILES.m3;
+      if (_connectedPrinterKey && NIIMBOT_PRINTER_PROFILES[_connectedPrinterKey]) {
+        return NIIMBOT_PRINTER_PROFILES[_connectedPrinterKey];
+      }
+      return getRollWidthMm(cfg || state) > 50.5 ? NIIMBOT_PRINTER_PROFILES.m3 : NIIMBOT_PRINTER_PROFILES.m2h;
+    }
+
+    function buildDriverModelObject(profile, infoOverride) {
+      const pInfo = infoOverride || _connectedPrinterInfo || (window.Niimbot && window.Niimbot.printer) || null;
+      const userTask = state.btTaskMode || "auto";
+      let resolvedTask = profile.defaultTask || "b1";
+      if (userTask === "b1" || userTask === "v4") {
+        resolvedTask = userTask;
+      } else if (pInfo && (pInfo.task === "b1" || pInfo.task === "v4")) {
+        resolvedTask = pInfo.task;
+      } else if (pInfo && typeof pInfo.protocolVersion === "number" && pInfo.protocolVersion >= 5) {
+        resolvedTask = "v4";
+      }
+      return {
+        id: (pInfo && Number(pInfo.modelId)) ? Number(pInfo.modelId) : profile.id,
+        name: profile.name,
+        name_prefixes: profile.name_prefixes,
+        task: resolvedTask,
+        dpi: (pInfo && Number(pInfo.dpi)) ? Number(pInfo.dpi) : profile.dpi,
+        density: profile.density,
+        label_type: profile.label_type,
+        speed: profile.speed
+      };
+    }
+
+    function getBluetoothSizeGeometry(cfg, profileOverride) {
+      const sz = getSizeSpec(cfg);
+      const prof = profileOverride || getEffectivePrinterProfile(cfg);
+      const rawW = Math.round((sz.wMm / 25.4) * 300);
+      const rawH = Math.round((sz.hMm / 25.4) * 300);
+      const w_px = Math.min(prof.maxHeadPx, Math.max(96, rawW));
+      const h_px = Math.max(96, rawH);
+      return { w_px, h_px, rawW, rawH, offset_y_px: 0, profile: prof };
+    }
+
+    function renderBluetoothDataUrl(cfg, sizeGeom) {
       const c = document.createElement("canvas");
-      renderLabelToCanvas(c, { ...cfg, transparentBg: false, _isPreview: false, _forM2Bluetooth: true }, 300);
+      renderLabelToCanvas(c, {
+        ...cfg,
+        transparentBg: false,
+        _isPreview: false,
+        _forBluetooth: true,
+        _btRollWidthPx: sizeGeom.w_px,
+        _btRollHeightPx: sizeGeom.h_px
+      }, 300);
       applyOneBitThreshold(c, false);
       return c.toDataURL("image/png");
+    }
+
+    function updateBtButtonLabels() {
+      const choice = state.btPrinterModel || "auto";
+      const connBtnTxt = document.getElementById("btConnectBtnText");
+      const printBtnTxt = document.getElementById("btPrintBtnText");
+      const batchBtn = document.getElementById("btPrintBatchBtn");
+      const activeTag = choice === "m2h"
+        ? "M2-H"
+        : (choice === "m3" ? "M3" : (_connectedPrinterKey === "m3" ? "M3" : (_connectedPrinterKey === "m2h" ? "M2-H" : "M2-H / M3")));
+      if (connBtnTxt) connBtnTxt.textContent = `Connect ${choice === "auto" ? "M2-H / M3" : NIIMBOT_PRINTER_PROFILES[choice].shortName}`;
+      if (printBtnTxt) printBtnTxt.textContent = `Print Direct (${activeTag})`;
+      if (batchBtn) batchBtn.textContent = `Print Batch (${activeTag === "M2-H / M3" ? "M2/M3" : activeTag})`;
+
+      const warnBar = document.getElementById("m2WidthWarnBar");
+      const warnTxt = document.getElementById("m2WidthWarnText");
+      const rollWMm = getRollWidthMm(state);
+      const m2SelectedOrConnected = choice === "m2h" || (choice === "auto" && _connectedPrinterKey === "m2h");
+      if (warnBar) {
+        const showWarn = rollWMm > 50.5 && m2SelectedOrConnected;
+        warnBar.classList.toggle("hidden", !showWarn);
+        if (showWarn && warnTxt) {
+          warnTxt.textContent = `Current roll width (${Number(rollWMm.toFixed(1))} mm) exceeds NIIMBOT M2-H's 50 mm max roll width (48 mm printhead). Use NIIMBOT M3 for 51–78 mm rolls.`;
+        }
+      }
     }
 
     function setBtStatus(msg, tone = "slate") {
@@ -1306,7 +1517,7 @@
 
     function checkWebBluetoothReady() {
       if (!window.isSecureContext || !navigator.bluetooth) {
-        setBtStatus("Open over HTTPS (e.g. GitHub Pages) in Chrome to use Web Bluetooth", "err");
+        setBtStatus("Open over HTTPS (e.g. GitHub Pages) in Chrome/Edge to use Web Bluetooth", "err");
         return false;
       }
       if (!window.Niimbot) {
@@ -1316,78 +1527,166 @@
       return true;
     }
 
-    async function connectM2Bluetooth() {
+    async function disconnectCurrentPrinterIfAny() {
+      _connectedPrinterKey = null;
+      _connectedPrinterInfo = null;
+      if (window.Niimbot && typeof window.Niimbot.disconnect === "function") {
+        try { await window.Niimbot.disconnect(); } catch (e) {}
+      }
+    }
+
+    async function connectNiimbotBluetooth(opts = {}) {
       if (!checkWebBluetoothReady()) return null;
+      const choice = state.btPrinterModel || "auto";
+      const discoveryBase = NIIMBOT_PRINTER_PROFILES[choice] || NIIMBOT_PRINTER_PROFILES.auto;
+      const discoveryModel = buildDriverModelObject(discoveryBase, null);
       try {
-        setBtStatus("Pairing with NIIMBOT M2...", "busy");
-        const info = await window.Niimbot.identify(NIIMBOT_M2_MODEL);
-        const label = (info && info.label) ? info.label : "NIIMBOT M2-H";
-        setBtStatus(`Connected: ${label}`, "ok");
-        showToast(`Connected to ${label}!`);
-        return info;
+        if (opts.forceReconnect) {
+          await disconnectCurrentPrinterIfAny();
+        }
+        setBtStatus(`Pairing with ${discoveryBase.name}...`, "busy");
+        const info = await window.Niimbot.identify(discoveryModel);
+        const liveInfo = info || (window.Niimbot && window.Niimbot.printer) || {};
+        const detectedKey = detectProfileKeyFromInfo(liveInfo, choice) || (getRollWidthMm(state) > 50.5 ? "m3" : "m2h");
+        _connectedPrinterKey = detectedKey;
+        _connectedPrinterInfo = liveInfo;
+        const prof = NIIMBOT_PRINTER_PROFILES[detectedKey] || NIIMBOT_PRINTER_PROFILES.m2h;
+        const resolvedModel = buildDriverModelObject(prof, liveInfo);
+        const label = liveInfo.label ? liveInfo.label : prof.name;
+        setBtStatus(`Connected: ${label} (${prof.maxHeadMm}mm head • ${resolvedModel.task.toUpperCase()})`, "ok");
+        updateBtButtonLabels();
+        renderPreview();
+        if (!opts.silentToast) showToast(`Connected to ${label}!`);
+        return { info: liveInfo, profile: prof, driverModel: resolvedModel };
       } catch (err) {
         setBtStatus(`Bluetooth error: ${err && err.message ? err.message : err}`, "err");
         return null;
       }
     }
 
-    async function printCurrentToM2Bluetooth() {
+    async function runWithTaskFallback(execFn, driverModel) {
+      try {
+        return await execFn(driverModel);
+      } catch (err) {
+        const msg = String((err && err.message) || err || "");
+        const livePrinter = window.Niimbot && window.Niimbot.printer;
+        const canAutoFlip = (state.btTaskMode || "auto") === "auto" && (/task|v4|b1|protocol/i.test(msg) || (livePrinter && livePrinter.task && livePrinter.task !== driverModel.task));
+        if (!canAutoFlip) throw err;
+        const altTask = (livePrinter && (livePrinter.task === "b1" || livePrinter.task === "v4") && livePrinter.task !== driverModel.task)
+          ? livePrinter.task
+          : (driverModel.task === "b1" ? "v4" : "b1");
+        const retryModel = { ...driverModel, task: altTask };
+        return await execFn(retryModel);
+      }
+    }
+
+    async function ensureBluetoothSessionForPrint() {
+      const choice = state.btPrinterModel || "auto";
+      const livePrinter = window.Niimbot && window.Niimbot.printer;
+      if (_connectedPrinterKey && (_connectedPrinterInfo || livePrinter)) {
+        if (choice === "auto" || choice === _connectedPrinterKey) {
+          const prof = NIIMBOT_PRINTER_PROFILES[_connectedPrinterKey];
+          return {
+            info: _connectedPrinterInfo || livePrinter,
+            profile: prof,
+            driverModel: buildDriverModelObject(prof, _connectedPrinterInfo || livePrinter)
+          };
+        }
+      }
+      return await connectNiimbotBluetooth({ silentToast: true, forceReconnect: Boolean(_connectedPrinterKey && choice !== "auto" && choice !== _connectedPrinterKey) });
+    }
+
+    async function printCurrentToNiimbotBluetooth() {
       if (!checkWebBluetoothReady()) return;
       const copies = Math.max(1, Math.min(50, parseInt(document.getElementById("btCopiesInput").value, 10) || 1));
       const density = Math.max(1, Math.min(5, parseInt(document.getElementById("btDensitySelect").value, 10) || 3));
       const cfg = snapshotCurrentConfig();
-      const size = getM2SizeGeometry(cfg);
-      const dataUrl = renderM2BluetoothDataUrl(cfg);
+      const rollWMm = getRollWidthMm(cfg);
+
+      if ((state.btPrinterModel === "m2h") && rollWMm > 50.5) {
+        setBtStatus(`Roll is ${Number(rollWMm.toFixed(1))} mm wide — switch Printer to NIIMBOT M3 (M2-H max is 50 mm)`, "err");
+        showToast("Switch printer to NIIMBOT M3 for >50 mm rolls");
+        return;
+      }
+
+      const session = await ensureBluetoothSessionForPrint();
+      if (!session) return;
+
+      if (session.profile.key === "m2h" && rollWMm > 50.5) {
+        setBtStatus(`Connected printer is NIIMBOT M2-H (max 50 mm roll), but label is ${Number(rollWMm.toFixed(1))} mm wide`, "err");
+        showToast("Connected M2-H fits ≤50 mm rolls — pair M3 for wide rolls");
+        return;
+      }
+
+      const size = getBluetoothSizeGeometry(cfg, session.profile);
+      const dataUrl = renderBluetoothDataUrl(cfg, size);
       try {
-        setBtStatus(`Printing ${copies} label${copies > 1 ? "s" : ""}...`, "busy");
-        await window.Niimbot.printImage(dataUrl, {
-          model: NIIMBOT_M2_MODEL,
-          size,
+        setBtStatus(`Printing ${copies} label${copies > 1 ? "s" : ""} to ${session.profile.shortName} (${size.w_px}×${size.h_px}px)...`, "busy");
+        await runWithTaskFallback((mdl) => window.Niimbot.printImage(dataUrl, {
+          model: mdl,
+          size: { w_px: size.w_px, h_px: size.h_px, offset_y_px: size.offset_y_px },
           copies,
           density,
           onProgress: (p) => {
-            if (typeof p === "number") setBtStatus(`Printing… ${Math.round(p * 100)}%`, "busy");
+            if (typeof p === "number") setBtStatus(`Printing to ${session.profile.shortName}… ${Math.round(p * 100)}%`, "busy");
           }
-        });
-        setBtStatus(`Printed ${copies} label${copies > 1 ? "s" : ""} to M2-H ✓`, "ok");
-        showToast(`Sent ${copies} label${copies > 1 ? "s" : ""} to M2!`);
+        }), session.driverModel);
+        setBtStatus(`Printed ${copies} label${copies > 1 ? "s" : ""} to ${session.profile.name} ✓`, "ok");
+        showToast(`Sent ${copies} label${copies > 1 ? "s" : ""} to ${session.profile.shortName}!`);
       } catch (err) {
         setBtStatus(`Print failed: ${err && err.message ? err.message : err}`, "err");
       }
     }
 
-    async function printBatchToM2Bluetooth() {
+    async function printBatchToNiimbotBluetooth() {
       if (!state.batch.length || !checkWebBluetoothReady()) return;
       const density = Math.max(1, Math.min(5, parseInt(document.getElementById("btDensitySelect").value, 10) || 3));
-      // Group consecutive batch items by physical size so mixed sizes never distort
+      const wideItem = state.batch.find((it) => getRollWidthMm(it) > 50.5);
+
+      if (state.btPrinterModel === "m2h" && wideItem) {
+        setBtStatus(`Batch includes a ${Number(getRollWidthMm(wideItem).toFixed(1))} mm wide label — switch Printer to NIIMBOT M3`, "err");
+        showToast("Batch has >50 mm M3 labels — switch printer to M3");
+        return;
+      }
+
+      const session = await ensureBluetoothSessionForPrint();
+      if (!session) return;
+
+      if (session.profile.key === "m2h" && wideItem) {
+        setBtStatus(`Connected M2-H max is 50 mm, but batch includes ${Number(getRollWidthMm(wideItem).toFixed(1))} mm wide label`, "err");
+        showToast("Pair NIIMBOT M3 to print >50 mm batch labels");
+        return;
+      }
+
+      // Group consecutive batch items by physical pixel size for the active M2-H or M3 printhead
       const groups = [];
       for (const item of state.batch) {
-        const gSize = getM2SizeGeometry(item);
+        const gSize = getBluetoothSizeGeometry(item, session.profile);
         const key = `${gSize.w_px}x${gSize.h_px}`;
         const prev = groups[groups.length - 1];
         if (prev && prev.key === key) {
-          prev.urls.push(renderM2BluetoothDataUrl(item));
+          prev.urls.push(renderBluetoothDataUrl(item, gSize));
         } else {
-          groups.push({ key, size: gSize, urls: [renderM2BluetoothDataUrl(item)] });
+          groups.push({ key, size: { w_px: gSize.w_px, h_px: gSize.h_px, offset_y_px: gSize.offset_y_px }, urls: [renderBluetoothDataUrl(item, gSize)] });
         }
       }
       try {
         let printed = 0;
         const total = state.batch.length;
         for (const grp of groups) {
-          setBtStatus(`Printing batch (${printed + 1}–${printed + grp.urls.length} of ${total})...`, "busy");
-          await window.Niimbot.printBatch(grp.urls, {
-            model: NIIMBOT_M2_MODEL,
+          setBtStatus(`Printing batch to ${session.profile.shortName} (${printed + 1}–${printed + grp.urls.length} of ${total})...`, "busy");
+          await runWithTaskFallback((mdl) => window.Niimbot.printBatch(grp.urls, {
+            model: mdl,
             size: grp.size,
             density,
             onProgress: (p) => {
-              if (typeof p === "number") setBtStatus(`Batch printing… ${Math.round(((printed + p * grp.urls.length) / total) * 100)}%`, "busy");
+              if (typeof p === "number") setBtStatus(`Batch printing (${session.profile.shortName})… ${Math.round(((printed + p * grp.urls.length) / total) * 100)}%`, "busy");
             }
-          });
+          }), session.driverModel);
           printed += grp.urls.length;
         }
-        setBtStatus(`Printed ${total} batch labels to M2-H ✓`, "ok");
-        showToast(`Printed ${total} batch labels!`);
+        setBtStatus(`Printed ${total} batch labels to ${session.profile.name} ✓`, "ok");
+        showToast(`Printed ${total} batch labels to ${session.profile.shortName}!`);
       } catch (err) {
         setBtStatus(`Batch print failed: ${err && err.message ? err.message : err}`, "err");
       }
@@ -1395,7 +1694,7 @@
 
     function exportProjectJson() {
       const payload = {
-        version: 21,
+        version: 22,
         exportedAt: new Date().toISOString(),
         state
       };
@@ -1449,19 +1748,28 @@
       canvas.style.maxHeight = tpl.isVertical ? "320px" : "210px";
       renderLabelToCanvas(canvas, { ...state, _isPreview: true }, 600);
       const sz = getSizeSpec(state);
+      const effProf = getEffectivePrinterProfile(state);
+      const btGeom = getBluetoothSizeGeometry(state, effProf);
       const doseTxt = !tpl.staticArt ? formatMgMlLabel(state.ss31Mg, state.ss31Ml) : "";
+      const isLandscapeRoll = sz.wMm > sz.hMm;
+      const headSuffix = btGeom.w_px < sz.w300
+        ? ` • ${btGeom.w_px}px ${effProf.shortName} head`
+        : (sz.wMm > 50.5 ? " • NIIMBOT M3 Wide" : ` • ${effProf.shortName}`);
       if (tpl.isVertical) {
-        const upW300 = Math.min(sz.w300, sz.h300);
-        const upH300 = Math.max(sz.w300, sz.h300);
-        const printSuffix = state.rotateVerticalPrint !== false
-          ? ` → Prints ${upH300} × ${upW300} px (50×30 Roll)`
-          : " (Upright PNG)";
+        const upW300 = isLandscapeRoll ? sz.h300 : sz.w300;
+        const upH300 = isLandscapeRoll ? sz.w300 : sz.h300;
+        const printSuffix = isLandscapeRoll
+          ? (state.rotateVerticalPrint !== false ? ` → Prints ${btGeom.w_px} × ${btGeom.h_px} px (${sz.label} ${effProf.shortName})` : " (Upright PNG)")
+          : ` → Prints Upright ${btGeom.w_px} × ${btGeom.h_px} px (${effProf.shortName})`;
         document.getElementById("pixelInfo").textContent = `${upW300} × ${upH300} px Vertical${printSuffix}`;
         document.getElementById("statusBadge").textContent = [`${sz.label} Vertical`, tpl.name, doseTxt].filter(Boolean).join(" • ");
+        const rotWrap = document.getElementById("rotateVerticalToggleWrap");
+        if (rotWrap) rotWrap.classList.toggle("hidden", !isLandscapeRoll);
       } else {
-        document.getElementById("pixelInfo").textContent = `${sz.w300} × ${sz.h300} px (300 DPI)`;
+        document.getElementById("pixelInfo").textContent = `${sz.w300} × ${sz.h300} px (300 DPI${headSuffix})`;
         document.getElementById("statusBadge").textContent = [sz.label, tpl.name, doseTxt].filter(Boolean).join(" • ");
       }
+      updateBtButtonLabels();
       const frame = document.getElementById("canvasFrame");
       const refHMm = tpl.isVertical ? Math.max(sz.wMm || 50, sz.hMm || 30) : (sz.hMm || 20);
       frame.style.borderRadius = state.m2Rounded
@@ -1554,11 +1862,14 @@
       document.getElementById("customHInput").value = state.customH;
       document.getElementById("customUnitSelect").value = state.customUnit;
 
+      document.getElementById("btPrinterSelect").value = ["auto", "m2h", "m3"].includes(state.btPrinterModel) ? state.btPrinterModel : "auto";
+      document.getElementById("btTaskSelect").value = ["auto", "b1", "v4"].includes(state.btTaskMode) ? state.btTaskMode : "auto";
       document.getElementById("crispThermalToggle").checked = state.crispThermal !== false;
       document.getElementById("ribbonPassSelect").value = state.ribbonPass || "all";
       document.getElementById("m2RoundedToggle").checked = Boolean(state.m2Rounded);
       document.getElementById("holoPreviewToggle").checked = Boolean(state.holoPreview);
       document.getElementById("transparentBgToggle").checked = Boolean(state.transparentBg);
+      updateBtButtonLabels();
 
       updateReconHelper();
       renderBatchList();
@@ -1582,7 +1893,8 @@
       state.batch.forEach((item, idx) => {
         const tpl = MASCOT_TEMPLATES[item.layout] || MASCOT_TEMPLATES.ss31_mascot;
         const doseTxt = !tpl.staticArt ? formatMgMlLabel(item.ss31Mg, item.ss31Ml) : "STATIC ART";
-        const szLabel = getSizeSpec(item).label;
+        const itemSz = getSizeSpec(item);
+        const szLabel = `${itemSz.label}${itemSz.wMm > 50.5 ? " [M3]" : ""}`;
         const borderTxt = item.removeOuterBorder !== false ? "Borderless" : "Bordered";
         const yTxt = Number(item.shiftYMm) ? ` • Y ${item.shiftYMm > 0 ? "+" : ""}${item.shiftYMm}mm` : "";
         const notesPreview = (tpl.hasNotes && item.notesText && item.notesText.trim())
@@ -1889,9 +2201,35 @@
       });
       document.getElementById("download300Btn").addEventListener("click", () => exportConfigPng(state, 300));
       document.getElementById("download600Btn").addEventListener("click", () => exportConfigPng(state, 600));
-      document.getElementById("btConnectBtn").addEventListener("click", connectM2Bluetooth);
-      document.getElementById("btPrintBtn").addEventListener("click", printCurrentToM2Bluetooth);
-      document.getElementById("btPrintBatchBtn").addEventListener("click", printBatchToM2Bluetooth);
+      document.getElementById("btPrinterSelect").addEventListener("change", async (e) => {
+        const nextModel = ["auto", "m2h", "m3"].includes(e.target.value) ? e.target.value : "auto";
+        const prevConnected = _connectedPrinterKey;
+        state.btPrinterModel = nextModel;
+        if (prevConnected && nextModel !== "auto" && nextModel !== prevConnected) {
+          await disconnectCurrentPrinterIfAny();
+          setBtStatus(`Switched target to ${NIIMBOT_PRINTER_PROFILES[nextModel].name} — click Connect to pair`, "slate");
+        }
+        updateBtButtonLabels();
+        renderPreview();
+      });
+      document.getElementById("btTaskSelect").addEventListener("change", (e) => {
+        state.btTaskMode = ["auto", "b1", "v4"].includes(e.target.value) ? e.target.value : "auto";
+        saveStateToBrowser();
+      });
+      document.getElementById("switchToM3Btn").addEventListener("click", async () => {
+        state.btPrinterModel = "m3";
+        document.getElementById("btPrinterSelect").value = "m3";
+        if (_connectedPrinterKey === "m2h") {
+          await disconnectCurrentPrinterIfAny();
+          setBtStatus("Switched to NIIMBOT M3 (72mm head) — click Connect M3 to pair", "slate");
+        }
+        updateBtButtonLabels();
+        renderPreview();
+        showToast("Switched printer target to NIIMBOT M3");
+      });
+      document.getElementById("btConnectBtn").addEventListener("click", () => connectNiimbotBluetooth({ forceReconnect: true }));
+      document.getElementById("btPrintBtn").addEventListener("click", printCurrentToNiimbotBluetooth);
+      document.getElementById("btPrintBatchBtn").addEventListener("click", printBatchToNiimbotBluetooth);
 
       // JSON Export / Import
       document.getElementById("exportJsonBtn").addEventListener("click", exportProjectJson);
@@ -1908,8 +2246,10 @@
               const clean = sanitizeConfig(rawState, def);
               const reconDose = Number(rawState.reconDose) > 0 ? Number(rawState.reconDose) : def.reconDose;
               const reconDoseUnit = rawState.reconDoseUnit === "MG" ? "MG" : "MCG";
+              const btPrinterModel = ["auto", "m2h", "m3"].includes(rawState.btPrinterModel) ? rawState.btPrinterModel : state.btPrinterModel;
+              const btTaskMode = ["auto", "b1", "v4"].includes(rawState.btTaskMode) ? rawState.btTaskMode : state.btTaskMode;
               const batch = Array.isArray(rawState.batch) ? rawState.batch.map((b) => sanitizeConfig(b, def)) : [];
-              state = { ...def, ...clean, reconDose, reconDoseUnit, batch };
+              state = { ...def, ...clean, reconDose, reconDoseUnit, btPrinterModel, btTaskMode, batch };
               syncAllControlsFromState();
               renderPreview();
               showToast("Loaded project JSON!");
@@ -1953,11 +2293,11 @@
         const sample = [
           "Peptide,MG,ML,Size,Notes",
           "SS-31,50,3,40x20,",
-          "Retatrutide,10,2,40x20,",
+          "Retatrutide,10,2,70x40,",
           "NAD+,500,10,50x30,",
           "GHK-Cu / SNAP-8 Serum,50/10,30,50x30,",
-          "GHK-Cu / SNAP-8 Notes,50/10,30,50x30,\"1% HA Base • Mixed Today • Apply AM/PM\"",
-          "BAC Water 10ML,,,50x30,"
+          "GHK-Cu / SNAP-8 Notes,50/10,30,70x80,\"1% HA Base • Mixed Today • Apply AM/PM\"",
+          "BAC Water 10ML,,,75x50,"
         ].join("\n");
         const blob = new Blob([sample], { type: "text/csv;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -1993,7 +2333,7 @@
             if (!nameVal.trim()) continue;
             const matchedLayout = resolveMascotLayoutFromCsvName(nameVal) || state.layout;
             const tpl = MASCOT_TEMPLATES[matchedLayout] || MASCOT_TEMPLATES.ss31_mascot;
-            const rawSize = (cSize >= 0 ? (r[cSize] || "") : "").trim().toLowerCase();
+            const rawSize = (cSize >= 0 ? (r[cSize] || "") : "").trim().toLowerCase().replace(/×/g, "x").replace(/\s+/g, "").replace(/mm$/, "");
             const resolvedSize = PRESET_SIZES[rawSize] ? rawSize : tpl.size;
             const mgCell = cMg >= 0 && r[cMg] !== undefined && r[cMg].trim() !== "" ? r[cMg].trim().toUpperCase() : tpl.mg;
             const mlCell = cMl >= 0 && r[cMl] !== undefined && r[cMl].trim() !== "" ? r[cMl].trim().toUpperCase() : tpl.ml;
@@ -2042,7 +2382,9 @@
           const keepBatch = state.batch;
           const keepDose = state.reconDose;
           const keepUnit = state.reconDoseUnit;
-          state = { ...makeDefaultState(), ...snapshotCurrentConfig(item), reconDose: keepDose, reconDoseUnit: keepUnit, batch: keepBatch };
+          const keepPrinter = state.btPrinterModel;
+          const keepTask = state.btTaskMode;
+          state = { ...makeDefaultState(), ...snapshotCurrentConfig(item), reconDose: keepDose, reconDoseUnit: keepUnit, btPrinterModel: keepPrinter, btTaskMode: keepTask, batch: keepBatch };
           syncAllControlsFromState();
           renderPreview();
           showToast("Loaded into editor");
